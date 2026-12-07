@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-side bred">
+    <h2>Administrer øvelser</h2>
+
+    <h3>Legg til ny øvelse</h3>
+    <form method="post" class="skjema">
+        <label>Navn</label>
+        <input type="text" name="navn" required>
+
+        <label>Muskelgruppe</label>
+        <select name="muskelgruppe" required>
+            {% for g in grupper %}<option>{{ g }}</option>{% endfor %}
+        </select>
+
+        <label>Vanskelighetsgrad</label>
+        <select name="vanskelighet" required>
+            <option>Lett</option><option>Middels</option><option>Vanskelig</option>
+        </select>
+
+        <label>Utstyr</label>
+        <input type="text" name="utstyr" placeholder="F.eks. Manualer" required>
+
+        <label>Kort beskrivelse</label>
+        <input type="text" name="beskrivelse" required>
+
+        <label>Instruksjoner (ett steg per linje)</label>
+        <textarea name="instruksjoner" rows="6" required></textarea>
+
+        <label>Tips (valgfritt)</label>
+        <textarea name="tips" rows="2"></textarea>
+
+        <label>Vanlige feil (en per linje, valgfritt)</label>
+        <textarea name="feil" rows="3"></textarea>
+
+        <label>Hvem får tilgang?</label>
+        <select name="min_niva">
+            <option value="0">Alle (gratis)</option>
+            <option value="1">Basis og Premium</option>
+            <option value="2">Kun Premium</option>
+        </select>
+
+        <button type="submit" class="btn">Legg til øvelse</button>
+    </form>
+
+    <h3>Alle øvelser ({{ ovelser|length }})</h3>
+    <table class="tabell">
+        <thead>
+            <tr><th>Navn</th><th>Gruppe</th><th>Nivå</th><th>Tilgang</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for o in ovelser %}
+            <tr>
+                <td><a href="{{ url_for('ovelse', ovelse_id=o.id) }}">{{ o.navn }}</a></td>
+                <td>{{ o.muskelgruppe }}</td>
+                <td>{{ o.vanskelighet }}</td>
+                <td>{{ NIVA_NAVN[o.min_niva] }}</td>
+                <td>
+                    <form method="post" action="{{ url_for('admin_slett_ovelse', ovelse_id=o.id) }}"
+                          onsubmit="return confirm('Slette {{ o.navn }}?');">
+                        <button type="submit">Slett</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

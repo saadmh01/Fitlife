@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-side">
+    <h2>Opprett konto</h2>
+    <form method="post" class="skjema">
+        <label>Navn</label>
+        <input type="text" name="navn" required>
+
+        <label>E-post</label>
+        <input type="email" name="epost" required>
+
+        <label>Passord (minst 8 tegn)</label>
+        <input type="password" name="passord" minlength="8" required>
+
+        <button type="submit" class="btn">Registrer</button>
+    </form>
+    <p>Har du konto? <a href="{{ url_for('login') }}">Logg inn</a></p>
+</section>
+{% endblock %}

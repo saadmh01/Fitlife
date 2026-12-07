@@ -1,0 +1,429 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #111;
+    color: white;
+}
+
+header {
+    background: #080808;
+    padding: 20px 8%;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+nav h2 {
+    color: white;
+    font-size: 28px;
+}
+
+nav h2 span {
+    color: #ff4d00;
+}
+
+nav .logo {
+    font-size: inherit;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ff4d00;
+}
+
+.hero {
+    height: 550px;
+    background: linear-gradient(
+        rgba(0,0,0,0.6),
+        rgba(0,0,0,0.8)
+    ), url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48")
+    center/cover;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+}
+
+.hero-content h1 {
+    font-size: 55px;
+    color: #ff4d00;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ff4d00;
+    color: white;
+    padding: 14px 28px;
+    text-decoration: none;
+    border: 2px solid #ff4d00;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background: #cc3d00;
+    border-color: #cc3d00;
+}
+
+.btn:disabled {
+    background: #555;
+    border-color: #555;
+    cursor: default;
+}
+
+.btn-ramme {
+    background: transparent;
+    margin-left: 10px;
+}
+
+.about, .training, .motivation {
+    padding: 70px 10%;
+    text-align: center;
+}
+
+.about h2, .training h2 {
+    color: #ff4d00;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.card {
+    background: #222;
+    padding: 35px;
+    border-radius: 10px;
+    flex: 1;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    background: #333;
+}
+
+.card h3 {
+    color: #ff4d00;
+    margin-bottom: 15px;
+}
+
+.card p {
+    line-height: 1.6;
+}
+
+.motivation {
+    background: #ff4d00;
+}
+
+.motivation h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.motivation p {
+    font-size: 22px;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+footer {
+    background: #080808;
+    padding: 25px;
+    text-align: center;
+    color: #aaa;
+}
+
+@media (max-width: 700px) {
+    nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero-content h1 {
+        font-size: 35px;
+    }
+
+    .cards {
+        flex-direction: column;
+    }
+
+    .plan-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tall {
+        flex-direction: column;
+    }
+}
+
+/* ---------- Skjemaer og brukerstøtte ---------- */
+.form-side {
+    max-width: 600px;
+    margin: 100px auto 40px;
+    padding: 20px;
+}
+
+.skjema {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.skjema input,
+.skjema textarea,
+.skjema select {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #888;
+    font-family: inherit;
+}
+
+.flash {
+    max-width: 600px;
+    margin: 90px auto -70px;
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+}
+.flash.ok   { background: #d4edda; color: #155724; }
+.flash.feil { background: #f8d7da; color: #721c24; }
+
+.sak {
+    border: 1px solid #ccc;
+    border-left: 5px solid orange;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+}
+
+/* ---------- Admin og svar ---------- */
+.form-side.bred { max-width: 900px; }
+
+.sak.besvart { border-left-color: green; }
+.sak .status { float: right; font-weight: bold; }
+.sak small { display: block; opacity: 0.7; }
+
+.svar {
+    background: #eef3ff;
+    color: #222;
+    padding: 10px;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+.tabell {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+.tabell th, .tabell td {
+    border: 1px solid #888;
+    padding: 8px;
+    text-align: left;
+}
+.tabell th { background: rgba(255, 165, 0, 0.3); }
+
+/* ---------- Forside: tall, steg, FAQ ---------- */
+.tall {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    padding: 35px 10%;
+    background: #1a1a1a;
+    text-align: center;
+}
+.tall strong {
+    display: block;
+    font-size: 36px;
+    color: #ff4d00;
+}
+.tall span { color: #bbb; }
+
+.slik, .planer-seksjon, .faq {
+    padding: 60px 10%;
+    text-align: center;
+}
+.slik h2, .planer-seksjon h2, .faq h2 {
+    color: #ff4d00;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.kort-lenke {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    text-align: left;
+}
+.kort-lenke .mer {
+    display: inline-block;
+    margin-top: 15px;
+    color: #ff4d00;
+    font-weight: bold;
+}
+.under-kort { margin-top: 30px; text-align: center; }
+
+.faq details {
+    max-width: 700px;
+    margin: 15px auto;
+    background: #222;
+    border-radius: 8px;
+    padding: 15px 20px;
+    text-align: left;
+}
+.faq summary { cursor: pointer; font-weight: bold; }
+.faq details p { margin-top: 10px; line-height: 1.6; color: #ccc; }
+
+/* ---------- Medlemskap ---------- */
+.plan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin: 30px auto;
+    max-width: 800px;
+    text-align: left;
+}
+.plan {
+    position: relative;
+    background: #222;
+    border: 2px solid #333;
+    border-radius: 12px;
+    padding: 30px;
+}
+.plan.utvalgt { border-color: #ff4d00; }
+.plan.valgt { background: #2b1a12; }
+.plan h3 { color: #ff4d00; font-size: 24px; margin-bottom: 8px; }
+.plan .pris { font-size: 34px; font-weight: bold; margin-bottom: 12px; }
+.plan .pris small { font-size: 16px; font-weight: normal; color: #bbb; }
+.plan p { line-height: 1.5; }
+.plan .fordeler { list-style: none; margin: 18px 0 22px; }
+.plan .fordeler li { padding: 6px 0 6px 26px; position: relative; }
+.plan .fordeler li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #ff4d00;
+    font-weight: bold;
+}
+.info {
+    background: #222;
+    border-left: 5px solid #ff4d00;
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 15px;
+}
+.liten { color: #888; font-size: 14px; text-align: center; }
+
+/* ---------- Min side ---------- */
+.boks {
+    background: #1c1c1c;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 20px 25px;
+    margin: 20px 0;
+}
+.boks h3 { color: #ff4d00; margin-bottom: 12px; }
+.boks p { margin: 6px 0; line-height: 1.6; }
+.knapperad { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+.knapperad .btn-ramme { margin-left: 0; }
+
+/* ---------- Øvelser ---------- */
+.filter { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+.filter a {
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: #222;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.filter a:hover, .filter a.aktiv { background: #ff4d00; }
+
+.ovelse-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+.ovelse-kort {
+    display: block;
+    background: #222;
+    border-radius: 10px;
+    padding: 20px;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.ovelse-kort:hover { background: #333; transform: translateY(-5px); }
+.ovelse-kort h3 { color: #ff4d00; margin: 10px 0 8px; }
+.ovelse-kort p { color: #ccc; line-height: 1.5; font-size: 15px; }
+.ovelse-kort.laast { opacity: 0.6; }
+
+.merker { display: flex; flex-wrap: wrap; gap: 6px; }
+.merke {
+    display: inline-block;
+    background: #ff4d00;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 12px;
+}
+.merke.svak { background: #444; }
+.merke.lås { background: #666; }
+.plan .merke { position: absolute; top: 15px; right: 15px; }
+
+.ingress { font-size: 18px; margin: 20px 0; line-height: 1.6; }
+.steg { margin-left: 22px; }
+.steg li { padding: 8px 0; line-height: 1.6; }
+.boks.tips { border-left: 5px solid #ffc107; }
+.boks.feil-boks { border-left: 5px solid #dc3545; }
+.boks ul { margin-left: 22px; }
+.boks ul li { padding: 4px 0; }

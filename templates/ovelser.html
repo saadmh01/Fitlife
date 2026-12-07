@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-side bred">
+    <h2>Øvelser</h2>
+    <p>Trykk på en øvelse for steg-for-steg-instruksjoner, tips og vanlige feil.</p>
+
+    <div class="filter">
+        <a href="{{ url_for('ovelser') }}" class="{{ 'aktiv' if not gruppe else '' }}">Alle</a>
+        {% for g in grupper %}
+            <a href="{{ url_for('ovelser', gruppe=g) }}" class="{{ 'aktiv' if gruppe == g else '' }}">{{ g }}</a>
+        {% endfor %}
+    </div>
+
+    <div class="ovelse-grid">
+        {% for o in ovelser %}
+        <a class="ovelse-kort {{ 'laast' if o.min_niva > niva else '' }}"
+           href="{{ url_for('ovelse', ovelse_id=o.id) }}">
+            <div class="merker">
+                <span class="merke">{{ o.muskelgruppe }}</span>
+                <span class="merke svak">{{ o.vanskelighet }}</span>
+                {% if o.min_niva > niva %}
+                    <span class="merke lås">🔒 {{ NIVA_NAVN[o.min_niva] }}</span>
+                {% elif o.min_niva > 0 %}
+                    <span class="merke svak">{{ NIVA_NAVN[o.min_niva] }}</span>
+                {% endif %}
+            </div>
+            <h3>{{ o.navn }}</h3>
+            <p>{{ o.beskrivelse }}</p>
+        </a>
+        {% else %}
+            <p>Ingen øvelser her ennå.</p>
+        {% endfor %}
+    </div>
+
+    {% if niva < 2 %}
+        <p class="under-kort">
+            <a href="{{ url_for('medlemskap') }}" class="btn">Lås opp flere øvelser</a>
+        </p>
+    {% endif %}
+</section>
+{% endblock %}

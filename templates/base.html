@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Min treningsverden</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <h2><a href="{{ url_for('index') }}" class="logo">FIT<span>LIFE</span></a></h2>
+            <ul>
+                <li><a href="{{ url_for('index') }}#om">Om meg</a></li>
+                <li><a href="{{ url_for('ovelser') }}">Øvelser</a></li>
+                <li><a href="{{ url_for('medlemskap') }}">Medlemskap</a></li>
+
+                {% if session.bruker_id %}
+                    {% if session.rolle == 'admin' %}
+                        <li><a href="{{ url_for('admin') }}">Meldinger</a></li>
+                        <li><a href="{{ url_for('admin_brukere') }}">Brukere</a></li>
+                        <li><a href="{{ url_for('admin_medlemmer') }}">Medlemmer</a></li>
+                        <li><a href="{{ url_for('admin_ovelser') }}">Admin øvelser</a></li>
+                    {% else %}
+                        <li><a href="{{ url_for('min_side') }}">Min side</a></li>
+                        <li><a href="{{ url_for('support') }}">Brukerstøtte</a></li>
+                    {% endif %}
+                    <li><a href="{{ url_for('logout') }}">Logg ut</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('login') }}">Logg inn</a></li>
+                    <li><a href="{{ url_for('registrer') }}">Registrer</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    {% with meldinger = get_flashed_messages(with_categories=true) %}
+        {% for kategori, tekst in meldinger %}
+            <p class="flash {{ kategori }}">{{ tekst }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <footer>
+        <p>© 2026 FITLIFE | Laget med treningsglede 💪</p>
+    </footer>
+
+</body>
+</html>

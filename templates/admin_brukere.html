@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-side bred">
+    <h2>Alle brukere</h2>
+    <p>Totalt {{ brukere|length }} registrerte brukere.</p>
+
+    <table class="tabell">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Navn</th>
+                <th>E-post</th>
+                <th>Rolle</th>
+                <th>Medlemskap</th>
+                <th>Opprettet</th>
+                <th>Meldinger</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in brukere %}
+            <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ b.navn }}</td>
+                <td>{{ b.epost }}</td>
+                <td>{{ b.rolle }}</td>
+                <td>{{ b.medlemskap or '–' }}</td>
+                <td>{{ b.opprettet }}</td>
+                <td>{{ b.antall_meldinger }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

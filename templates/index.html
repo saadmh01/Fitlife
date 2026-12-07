@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <section class="hero" id="hjem">
+        <div class="hero-content">
+            <h1>STERKERE FOR HVER DAG</h1>
+            <p>Styrketrening er mer enn en hobby.
+               Det er en livsstil!</p>
+            <a href="{{ url_for('ovelser') }}" class="btn">Utforsk øvelser</a>
+            {% if not session.bruker_id %}
+                <a href="{{ url_for('registrer') }}" class="btn btn-ramme">Bli medlem</a>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="tall">
+        <div><strong>{{ antall_ovelser }}</strong><span>øvelser med veiledning</span></div>
+        <div><strong>{{ antall_medlemmer }}</strong><span>aktive medlemmer</span></div>
+        <div><strong>{{ planer|length }}</strong><span>medlemskap å velge mellom</span></div>
+    </section>
+
+    <section class="about" id="om">
+        <h2>Min hobby: Styrketrening</h2>
+        <p>
+            Jeg liker styrketrening fordi det gir meg energi,
+            mestring og motivasjon. Gjennom trening utfordrer
+            jeg meg selv, bygger styrke og jobber mot nye mål.
+            Det handler ikke bare om å bli sterkere fysisk,
+            men også mentalt.
+        </p>
+    </section>
+
+    <section class="training" id="trening">
+        <h2>Mine favorittøvelser</h2>
+
+        <div class="cards">
+            {% for o in utvalgte %}
+            <a class="card kort-lenke" href="{{ url_for('ovelse', ovelse_id=o.id) }}">
+                <h3>{{ o.navn }}</h3>
+                <p>{{ o.beskrivelse }}</p>
+                <span class="mer">Se instruksjoner →</span>
+            </a>
+            {% endfor %}
+        </div>
+        <p class="under-kort"><a href="{{ url_for('ovelser') }}" class="btn">Se alle øvelser</a></p>
+    </section>
+
+    <section class="slik">
+        <h2>Slik fungerer det</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>1. Lag en konto</h3>
+                <p>Registrer deg gratis og få tilgang til våre grunnøvelser.</p>
+            </div>
+            <div class="card">
+                <h3>2. Velg medlemskap</h3>
+                <p>Basis eller Premium gir deg tilgang til flere øvelser og tips.</p>
+            </div>
+            <div class="card">
+                <h3>3. Tren smartere</h3>
+                <p>Følg steg-for-steg-instruksjoner og unngå de vanligste feilene.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="planer-seksjon">
+        <h2>Medlemskap</h2>
+        <div class="plan-grid">
+            {% for p in planer %}
+            <div class="plan {{ 'utvalgt' if p.niva == 2 else '' }}">
+                <h3>{{ p.navn }}</h3>
+                <p class="pris">{{ p.pris }} kr<small>/mnd</small></p>
+                <p>{{ p.beskrivelse }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        <p class="under-kort"><a href="{{ url_for('medlemskap') }}" class="btn">Se detaljer og bli medlem</a></p>
+    </section>
+
+    <section class="motivation" id="motivasjon">
+        <h2>Husk dette!</h2>
+        <p>"Ikke gi opp. Små fremskritt hver dag
+           gir store resultater over tid."</p>
+        <h3>Disiplin slår motivasjon!</h3>
+    </section>
+
+    <section class="faq">
+        <h2>Vanlige spørsmål</h2>
+        <details>
+            <summary>Må jeg betale for å være med?</summary>
+            <p>Nei. En gratis konto gir deg tilgang til grunnøvelsene. Medlemskap gir deg tilgang til flere øvelser.</p>
+        </details>
+        <details>
+            <summary>Kan jeg bytte eller avslutte medlemskapet?</summary>
+            <p>Ja, du kan bytte eller avslutte når du vil fra "Min side".</p>
+        </details>
+        <details>
+            <summary>Jeg sliter med noe, hvem kan jeg spørre?</summary>
+            <p>Logg inn og send en melding via Brukerstøtte, så svarer vi deg.</p>
+        </details>
+    </section>
+
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-side">
+    <h2>Brukerstøtte</h2>
+    <p>Hei {{ session.navn }}! Får du ikke til noe? Skriv det her, så svarer vi deg.</p>
+
+    <form method="post" class="skjema">
+        <label>Hva trenger du hjelp med?</label>
+        <textarea name="melding" rows="5" required></textarea>
+        <button type="submit" class="btn">Send</button>
+    </form>
+
+    <h3>Mine meldinger</h3>
+    {% for h in henvendelser %}
+        <div class="sak {{ 'besvart' if h.svar else '' }}">
+            <span class="status">{{ 'Besvart' if h.svar else 'Venter på svar' }}</span>
+            <small>{{ h.opprettet }}</small>
+            <p>{{ h.melding }}</p>
+
+            {% if h.svar %}
+                <div class="svar">
+                    <strong>Svar fra support:</strong>
+                    <p>{{ h.svar }}</p>
+                    <small>{{ h.besvart }}</small>
+                </div>
+            {% endif %}
+        </div>
+    {% else %}
+        <p>Du har ikke sendt noe ennå.</p>
+    {% endfor %}
+</section>
+{% endblock %}

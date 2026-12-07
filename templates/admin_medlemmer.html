@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-side bred">
+    <h2>Medlemmer</h2>
+
+    <table class="tabell">
+        <thead>
+            <tr><th>Plan</th><th>Pris</th><th>Aktive medlemmer</th></tr>
+        </thead>
+        <tbody>
+            {% for s in sammendrag %}
+            <tr><td>{{ s.navn }}</td><td>{{ s.pris }} kr/mnd</td><td>{{ s.antall }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p>Forventet månedlig inntekt: <strong>{{ maanedlig }} kr</strong></p>
+
+    <h3>Alle aktive medlemskap</h3>
+    <table class="tabell">
+        <thead>
+            <tr><th>Navn</th><th>E-post</th><th>Plan</th><th>Startet</th></tr>
+        </thead>
+        <tbody>
+            {% for m in medlemmer %}
+            <tr>
+                <td>{{ m.navn }}</td>
+                <td>{{ m.epost }}</td>
+                <td>{{ m.plan }}</td>
+                <td>{{ m.startet[:10] }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4">Ingen medlemmer ennå.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

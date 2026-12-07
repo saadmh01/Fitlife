@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-side bred">
+    <h2>Medlemskap</h2>
+    <p>Velg planen som passer deg. Du kan bytte eller avslutte når som helst.</p>
+
+    {% if aktivt %}
+        <p class="info">Ditt nåværende medlemskap: <strong>{{ aktivt.navn }}</strong>
+        ({{ aktivt.pris }} kr/mnd)</p>
+    {% endif %}
+
+    <div class="plan-grid">
+        {% for p in planer %}
+        <div class="plan {{ 'utvalgt' if p.niva == 2 else '' }} {{ 'valgt' if aktivt and aktivt.plan_id == p.id else '' }}">
+            {% if aktivt and aktivt.plan_id == p.id %}<span class="merke">Din plan</span>{% endif %}
+            <h3>{{ p.navn }}</h3>
+            <p class="pris">{{ p.pris }} kr<small>/mnd</small></p>
+            <p>{{ p.beskrivelse }}</p>
+            <ul class="fordeler">
+                {% for f in p.fordeler.split('\n') %}
+                    <li>{{ f }}</li>
+                {% endfor %}
+            </ul>
+
+            {% if session.bruker_id %}
+                {% if aktivt and aktivt.plan_id == p.id %}
+                    <button class="btn" disabled>Aktiv</button>
+                {% else %}
+                    <form method="post" action="{{ url_for('velg_medlemskap', plan_id=p.id) }}">
+                        <button type="submit" class="btn">
+                            {{ 'Bytt til ' ~ p.navn if aktivt else 'Bli ' ~ p.navn ~ '-medlem' }}
+                        </button>
+                    </form>
+                {% endif %}
+            {% else %}
+                <a href="{{ url_for('registrer') }}" class="btn">Registrer deg for å bli medlem</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <p class="liten">Merk: Dette er en demo uten ekte betaling.</p>
+</section>
+{% endblock %}

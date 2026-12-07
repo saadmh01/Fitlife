@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-side bred">
+    <h2>Meldinger fra brukere</h2>
+    <p><strong>{{ ubesvarte }}</strong> ubesvarte av {{ saker|length }} totalt.</p>
+
+    {% for s in saker %}
+        <div class="sak {{ 'besvart' if s.svar else '' }}">
+            <span class="status">{{ 'Besvart' if s.svar else 'Ubesvart' }}</span>
+            <strong>{{ s.navn }}</strong> ({{ s.epost }})
+            <small>{{ s.opprettet }}</small>
+            <p>{{ s.melding }}</p>
+
+            <form method="post" class="skjema">
+                <input type="hidden" name="id" value="{{ s.id }}">
+                <label>Ditt svar (hva kan personen gjøre?)</label>
+                <textarea name="svar" rows="3" required>{{ s.svar or '' }}</textarea>
+                <button type="submit" class="btn">
+                    {{ 'Oppdater svar' if s.svar else 'Send svar' }}
+                </button>
+            </form>
+        </div>
+    {% else %}
+        <p>Ingen meldinger ennå.</p>
+    {% endfor %}
+</section>
+{% endblock %}

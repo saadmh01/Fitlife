@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-side bred">
+    <h2>Hei, {{ bruker.navn }}!</h2>
+    <p>{{ bruker.epost }} · Medlem siden {{ bruker.opprettet[:10] }}</p>
+
+    <div class="boks">
+        <h3>Ditt medlemskap</h3>
+        {% if aktivt %}
+            <p><strong>{{ aktivt.navn }}</strong> – {{ aktivt.pris }} kr/mnd</p>
+            <p><small>Startet {{ aktivt.startet[:10] }}</small></p>
+            <p>Du har tilgang til {{ antall_tilgjengelig }} av {{ antall_totalt }} øvelser.</p>
+            <div class="knapperad">
+                <a href="{{ url_for('medlemskap') }}" class="btn">Bytt plan</a>
+                <form method="post" action="{{ url_for('avslutt_medlemskap') }}"
+                      onsubmit="return confirm('Er du sikker på at du vil avslutte medlemskapet?');">
+                    <button type="submit" class="btn btn-ramme">Avslutt medlemskap</button>
+                </form>
+            </div>
+        {% else %}
+            <p>Du har ikke et medlemskap ennå.</p>
+            <p>Du har tilgang til {{ antall_tilgjengelig }} av {{ antall_totalt }} øvelser.</p>
+            <a href="{{ url_for('medlemskap') }}" class="btn">Se medlemskap</a>
+        {% endif %}
+    </div>
+
+    <div class="boks">
+        <h3>Snarveier</h3>
+        <div class="knapperad">
+            <a href="{{ url_for('ovelser') }}" class="btn">Øvelser</a>
+            <a href="{{ url_for('support') }}" class="btn btn-ramme">Brukerstøtte</a>
+        </div>
+    </div>
+
+    {% if historikk %}
+    <div class="boks">
+        <h3>Medlemskapshistorikk</h3>
+        <table class="tabell">
+            <thead><tr><th>Plan</th><th>Startet</th><th>Avsluttet</th><th>Status</th></tr></thead>
+            <tbody>
+            {% for h in historikk %}
+                <tr>
+                    <td>{{ h.navn }}</td>
+                    <td>{{ h.startet[:10] }}</td>
+                    <td>{{ h.avsluttet[:10] if h.avsluttet else '–' }}</td>
+                    <td>{{ h.status }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

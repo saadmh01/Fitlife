@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-side">
+    <h2>Logg inn</h2>
+    <form method="post" class="skjema">
+        <label>E-post</label>
+        <input type="email" name="epost" required>
+
+        <label>Passord</label>
+        <input type="password" name="passord" required>
+
+        <button type="submit" class="btn">Logg inn</button>
+    </form>
+    <p>Ingen konto? <a href="{{ url_for('registrer') }}">Registrer deg</a></p>
+</section>
+{% endblock %}
